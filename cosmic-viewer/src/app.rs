@@ -1399,7 +1399,7 @@ impl CosmicViewer {
 }
 
 impl Application for CosmicViewer {
-    const APP_ID: &'static str = "com.system76.CosmicViewer";
+    const APP_ID: &'static str = "io.github.abdulroufsidhu.Lishkara.Viewer";
 
     type Executor = cosmic::executor::Default;
     type Flags = Option<PathBuf>;
@@ -1526,16 +1526,14 @@ impl Application for CosmicViewer {
                 .name(fl!("app-name"))
                 .icon(icon::from_name(Self::APP_ID))
                 .version(env!("CARGO_PKG_VERSION"))
-                .author("Bryan Hyland and System76")
+                .author("Abdul Rauf Sidhu, based on COSMIC Viewer by Bryan Hyland and System76")
                 .comments(fl!("app-description"))
                 .license("GPL-3.0-only")
                 .developers([("System76", "info@system76.com")])
                 .links([
-                    (fl!("repository"), "https://github.com/pop-os/cosmic-viewer"),
-                    (
-                        fl!("support"),
-                        "https://github.com/pop-os/cosmic-viewer/issues",
-                    ),
+                    (fl!("repository"), "https://github.com/abdulroufsidhu/lishkara-viewer"),
+                    (fl!("support"), "https://github.com/abdulroufsidhu/lishkara-viewer/issues"),
+                    ("COSMIC Viewer".into(), "https://github.com/pop-os/cosmic-viewer"),
                 ]),
         };
 

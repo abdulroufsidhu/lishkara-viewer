@@ -1,6 +1,6 @@
-app-name = COSMIC Visare
+app-name = Lishkara Visare
 app-description = Bildvisare för skrivbordsmiljön COSMIC
-menu-about = Om COSMIC Visare...
+menu-about = Om Lishkara Visare...
 repository = Källkod
 support = Support
 menu-file = Fil

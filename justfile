@@ -1,5 +1,5 @@
-name := 'cosmic-viewer'
-export APPID := 'com.system76.CosmicViewer'
+name := 'lishkara-viewer'
+export APPID := 'io.github.abdulroufsidhu.Lishkara.Viewer'
 
 rootdir := ''
 prefix := '/usr'

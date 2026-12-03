@@ -1,5 +1,5 @@
 app-description = Bildbetrachter für den COSMIC Desktop
-menu-about = Über COSMIC Betrachter ...
+menu-about = Über Lishkara Betrachter ...
 repository = Repositorium
 support = Unterstützung
 menu-file = Datei
@@ -90,5 +90,5 @@ toolbar-zoom-out = Herauszoomen
 menu-zoom-in = Hineinzoomen
 toolbar-zoom-in = Hineinzoomen
 toolbar-annotate = Auszeichnung
-app-name = COSMIC Betrachter
+app-name = Lishkara Betrachter
 menu-fit-to-view = An Ansicht anpassen

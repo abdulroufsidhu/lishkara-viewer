@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <component type="desktop-application">
-    <id>com.system76.CosmicViewer</id>
+    <id>io.github.abdulroufsidhu.Lishkara.Viewer</id>
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>GPL-3.0-only</project_license>
-    <project_group>COSMIC</project_group>
-    <developer id="com.system76">
-        <name>System76</name>
+    <developer id="io.github.abdulroufsidhu">
+        <name>Abdul Rauf Sidhu</name>
     </developer>
-    <update_contact>bryan.hyland32@gmail.com</update_contact>
-    <url type="homepage">https://github.com/pop-os/cosmic-viewer</url>
-    <url type="bugtracker">https://github.com/pop-os/cosmic-viewer/issues</url>
-    <name>COSMIC Viewer</name>
-    <summary>Image viewer for the COSMIC desktop</summary>
+    <url type="homepage">https://github.com/abdulroufsidhu/lishkara-viewer</url>
+    <url type="bugtracker">https://github.com/abdulroufsidhu/lishkara-viewer/issues</url>
+    <name>Lishkara Viewer</name>
+    <summary>Image viewer with Live Text and Enhance, for the COSMIC desktop</summary>
     <description>
         <p>
-            COSMIC Viewer is an image viewer and markup tool for the COSMIC desktop environment.
-            It opens a wide range of formats and provides quick navigation, non-destructive editing, and markup tools.
+            Lishkara Viewer is COSMIC Viewer with Lishkara's features built in:
+            select and copy the text in any picture (Live Text), and enhance photos on
+            this computer (Auto fix, Clean up, Upscale, Copy subject, Blur background,
+            Object eraser). It is based on COSMIC Viewer by Bryan Hyland and System76.
         </p>
         <p
         >COSMIC Viewer opens a wide range of formats and provides quick navigation, non-destructive editing, and markup tools</p>
@@ -39,12 +39,7 @@
         <keyword>Annotate</keyword>
         <keyword>Markup</keyword>
     </keywords>
-    <launchable type="desktop-id">com.system76.CosmicViewer.desktop</launchable>
-    <icon
-        type="remote"
-        height="256"
-        width="256"
-    >https://github.com/pop-os/cosmic-viewer/raw/branch/main/data/icons/com.system76.CosmicViewer-256.svg</icon>
+    <launchable type="desktop-id">io.github.abdulroufsidhu.Lishkara.Viewer.desktop</launchable>
     <screenshots>
         <screenshot type="default">
             <caption>Browsing a folder with the thumbnail sidebar</caption>

@@ -1,6 +1,6 @@
-app-name = COSMIC Képmegjelenítő
+app-name = Lishkara Képmegjelenítő
 app-description = Képmegjelenítő a COSMIC asztali környezethez
-menu-about = A COSMIC Képmegjelenítő névjegye…
+menu-about = A Lishkara Képmegjelenítő névjegye…
 repository = Tároló
 support = Támogatás
 menu-file = Fájl

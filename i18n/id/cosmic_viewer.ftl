@@ -1,6 +1,6 @@
-app-name = Penampil COSMIC
+app-name = Penampil Lishkara
 app-description = Penampil gambar untuk desktop COSMIC
-menu-about = Tentang Penampil COSMIC...
+menu-about = Tentang Penampil Lishkara...
 repository = Repositori
 support = Dukungan
 menu-file = Berkas

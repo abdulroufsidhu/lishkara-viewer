@@ -1,6 +1,6 @@
 app-name = Просмотр
 app-description = Средство просмотра изображений для среды COSMIC
-menu-about = О приложении Просмотр COSMIC...
+menu-about = О приложении Просмотр Lishkara...
 repository = Репозиторий
 support = Поддержка
 menu-file = Файл

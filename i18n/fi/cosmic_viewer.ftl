@@ -1,6 +1,6 @@
-app-name = COSMICin katseluohjelma
+app-name = Lishkaran katseluohjelma
 app-description = Ohjelma kuvien katseluun COSMIC-työpöydälle
-menu-about = Tietoa COSMICin katseluohjelmasta…
+menu-about = Tietoa Lishkaran katseluohjelmasta…
 support = Tuki
 menu-file = Tiedosto
 menu-open-file = Avaa tiedosto

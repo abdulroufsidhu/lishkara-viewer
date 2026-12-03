@@ -1,6 +1,6 @@
-app-name = COSMIC Переглядач
+app-name = Lishkara Переглядач
 app-description = Переглядач зображень для стільниці COSMIC
-menu-about = Про COSMIC Переглядач...
+menu-about = Про Lishkara Переглядач...
 repository = Сховище
 support = Підтримка
 menu-file = Файл

@@ -1,6 +1,6 @@
-app-name = COSMIC Viewer
+app-name = Lishkara Viewer
 app-description = COSMIC жұмыс үстеліне арналған суреттерді қарау құралы
-menu-about = COSMIC Viewer туралы...
+menu-about = Lishkara Viewer туралы...
 repository = Репозиторий
 support = Қолдау
 menu-file = Файл

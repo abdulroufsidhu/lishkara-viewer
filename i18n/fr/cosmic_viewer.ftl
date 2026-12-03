@@ -1,6 +1,6 @@
-app-name = Visionneuse COSMIC
+app-name = Visionneuse Lishkara
 app-description = Visionneuse d'image pour le bureau COSMIC
-menu-about = À propos de Visionneuse COSMIC...
+menu-about = À propos de Visionneuse Lishkara...
 repository = Dépôt
 support = Support
 menu-file = Fichier

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a55"/>
+      <stop offset="1" stop-color="#1b2438"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd0e8"/>
+      <stop offset="1" stop-color="#c7ecf3"/>
+    </linearGradient>
+    <clipPath id="photo">
+      <rect x="18" y="18" width="92" height="92" rx="6"/>
+    </clipPath>
+  </defs>
+  <!-- frame -->
+  <rect x="10" y="10" width="108" height="108" rx="14" fill="url(#frame)"/>
+  <!-- the photo -->
+  <g clip-path="url(#photo)">
+    <rect x="18" y="18" width="92" height="92" fill="url(#sky)"/>
+    <circle cx="84" cy="42" r="10" fill="#ffd166"/>
+    <path d="M18 92 L48 58 L70 82 L84 68 L110 94 V110 H18 Z" fill="#2f9e74"/>
+    <path d="M18 100 Q50 88 80 98 T110 96 V110 H18 Z" fill="#23795a"/>
+    <!-- Live Text: a selected line of text -->
+    <rect x="26" y="26" width="44" height="12" rx="3" fill="#3584e4" fill-opacity="0.85"/>
+    <rect x="30" y="30" width="36" height="4" rx="2" fill="#ffffff"/>
+  </g>
+  <!-- Enhance: a sparkle on the corner -->
+  <path d="M100 74 L104.5 85.5 L116 90 L104.5 94.5 L100 106 L95.5 94.5 L84 90 L95.5 85.5 Z" fill="#ffffff" stroke="#1b2438" stroke-width="3" stroke-linejoin="round"/>
+</svg>

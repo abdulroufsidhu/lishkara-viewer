@@ -1,9 +1,9 @@
 # Application
-app-name = COSMIC Viewer
+app-name = Lishkara Viewer
 app-description = Image viewer for the COSMIC desktop
 
 ## About
-menu-about = About COSMIC Viewer...
+menu-about = About Lishkara Viewer...
 repository = Repository
 support = Support
 

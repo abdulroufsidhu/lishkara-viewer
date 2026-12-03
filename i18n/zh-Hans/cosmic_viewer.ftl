@@ -1,6 +1,6 @@
-app-name = COSMIC 查看器
+app-name = Lishkara 查看器
 app-description = COSMIC 桌面的图片查看器
-menu-about = 关于 COSMIC 查看器…
+menu-about = 关于 Lishkara 查看器…
 repository = 仓库
 support = 支持
 menu-file = 文件

@@ -1,6 +1,6 @@
-app-name = COSMIC Viewer
+app-name = Lishkara Viewer
 app-description = Nîşanderê wêneyan ji bo sermaseya COSMIC
-menu-about = Di derbarê COSMIC Viewer de...
+menu-about = Di derbarê Lishkara Viewer de...
 repository = Embar
 support = Piştgirî
 menu-file = Pel

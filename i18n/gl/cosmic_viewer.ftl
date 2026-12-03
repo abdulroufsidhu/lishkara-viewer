@@ -1,6 +1,6 @@
-app-name = Visor de COSMIC
+app-name = Visor de Lishkara
 app-description = Visor de imaxes para o escritorio COSMIC
-menu-about = Sobre o Visor de COSMIC...
+menu-about = Sobre o Visor de Lishkara...
 repository = Repositorio
 support = Soporte
 menu-file = Ficheiro
