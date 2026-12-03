@@ -2,6 +2,9 @@
 
 pub mod annotate;
 pub mod crop;
+pub mod enhance;
+pub mod erase_brush;
+pub mod live_text;
 pub mod renderer;
 pub mod rotate;
 

@@ -122,3 +122,42 @@ startup = Startup
 show-navbar = Show navigation bar on launch
 
 type-here = Type here...
+
+# Live Text (Lishkara): select and copy the text in the image
+toolbar-live-text = Live Text
+live-text-reading = Reading the text…
+live-text-hint = Drag across the words to select them
+live-text-none = No text found in this image
+live-text-failed = Couldn't read the text: { $error }
+live-text-select-all = Select all
+live-text-copy = Copy text
+live-text-copied = Text copied
+live-text-done = Done
+
+# Enhance (Lishkara): improve the picture on this computer
+toolbar-enhance = Enhance
+enhance-auto = Auto fix
+enhance-auto-detail = Brighten and balance the colors
+enhance-upscale-2 = Upscale 2×
+enhance-upscale-4 = Upscale 4×
+enhance-upscale-detail = Bigger and sharper, less noise · about { $seconds } s
+enhance-clean = Clean up
+enhance-clean-detail = Same size, less noise and fewer JPEG blocks · about { $seconds } s
+enhance-progress = { $percent }%
+enhance-cutout = Copy subject
+enhance-cutout-detail = The main person or thing, without its background
+enhance-cutout-copied = Subject copied: paste it anywhere
+enhance-blur = Blur background
+enhance-blur-detail = Portrait look: the main person or thing stays sharp
+enhance-erase = Erase objects
+enhance-erase-detail = Paint over something to remove it
+erase-hint = Paint over what to remove
+erase-undo-stroke = Take back the last stroke
+erase-cancel = Cancel
+erase-go = Erase
+enhance-compare = Hold to compare with the original
+enhance-upscale-markup = Undo or save your markup first
+enhance-upscale-large = Works on pictures up to full HD
+enhance-working = Enhancing…
+enhance-done = Enhanced
+enhance-failed = Couldn't enhance: { $error }

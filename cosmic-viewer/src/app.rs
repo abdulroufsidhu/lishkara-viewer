@@ -77,6 +77,10 @@ use viewer_tools::{
 };
 use viewer_widgets::dashed_shape::DashedBorder;
 
+mod enhance;
+mod eraser;
+mod live_text;
+
 /// A deferred action that leaves the current (dirty) image, held until the
 /// unsaved-edits prompt is resolved. `Replay` re-dispatches the original message
 /// once the edits are saved or discarded; `Quit` closes the window.
@@ -146,6 +150,8 @@ pub struct CosmicViewer {
     was_narrow: bool,
     toasts: Toasts<ViewerMessage>,
     about: About,
+    live_text: live_text::LiveTextState,
+    enhance: enhance::EnhanceState,
 }
 
 impl CosmicViewer {
@@ -293,6 +299,8 @@ impl CosmicViewer {
                     };
                 } else if let Some(crop) = op.as_any().downcast_ref::<CropOperation>() {
                     base = crop_to_region(&base, crop.region);
+                } else if let Some(result) = enhance::enhanced(op.as_ref()) {
+                    base = result;
                 }
             }
 
@@ -528,6 +536,8 @@ impl CosmicViewer {
         match self.viewport.active_tool() {
             Some(ToolKind::Crop) => self.build_crop_toolbar(),
             Some(ToolKind::Annotate) => self.build_annotate_toolbar(),
+            Some(ToolKind::LiveText) => self.build_live_text_toolbar(),
+            Some(ToolKind::Erase) => self.build_erase_toolbar(),
             _ => self.build_default_toolbar(),
         }
     }
@@ -566,6 +576,8 @@ impl CosmicViewer {
         );
 
         responsive_toolbar(mode)
+            .start_maybe(self.live_text_item())
+            .start_maybe(self.enhance_item())
             .start(
                 ToolbarItem::new(icon_btn(
                     "markup-symbolic",
@@ -1053,7 +1065,10 @@ impl CosmicViewer {
             // double-rotate the saved file, so flatten only the overlay (annotation) ops on top.
             let mut image = working.clone();
             for op in self.viewport.operations() {
-                if op.as_any().is::<RotateOperation>() || op.as_any().is::<CropOperation>() {
+                if op.as_any().is::<RotateOperation>()
+                    || op.as_any().is::<CropOperation>()
+                    || enhance::enhanced(op.as_ref()).is_some()
+                {
                     continue;
                 }
                 op.apply(&mut image);
@@ -1505,6 +1520,8 @@ impl Application for CosmicViewer {
             watcher_rescan_pending: false,
             was_narrow: false,
             toasts: Toasts::new(ViewerMessage::CloseToast),
+            live_text: live_text::LiveTextState::new(),
+            enhance: enhance::EnhanceState::new(),
             about: About::default()
                 .name(fl!("app-name"))
                 .icon(icon::from_name(Self::APP_ID))
@@ -1858,6 +1875,10 @@ impl Application for CosmicViewer {
     // reason: central message dispatch; one match arm per variant, kept colocated.
     #[allow(clippy::too_many_lines)]
     fn update(&mut self, message: Self::Message) -> Task<Action<Self::Message>> {
+        // Lishkara: after every update, keep Live Text in step with the image
+        // shown (`live_text::sync_live_text`).
+        #[allow(clippy::redundant_closure_call)]
+        let task = (|| -> Task<Action<Self::Message>> {
         // Helper for updating config values efficiently
         macro_rules! config_set {
             ($name: ident, $value: expr) => {
@@ -1895,6 +1916,9 @@ impl Application for CosmicViewer {
             ViewerMessage::Copy => {
                 self.context_menu_position = None;
             }
+            ViewerMessage::LiveText(msg) => return self.update_live_text(msg),
+            ViewerMessage::Enhance(msg) => return self.update_enhance(msg),
+            ViewerMessage::Erase(msg) => return self.update_erase(msg),
             ViewerMessage::CopyToClipboard => {
                 self.context_menu_position = None;
                 if let Some(path) = self.nav.current().cloned()
@@ -2314,6 +2338,9 @@ impl Application for CosmicViewer {
                 self.toasts.remove(toast_id);
             }
             ViewerMessage::KeyPressed(key, modifiers, text) => {
+                if let Some(task) = self.live_text_key(&key, modifiers) {
+                    return task;
+                }
                 if self.context_menu_position.is_some() && matches!(key, Key::Named(Named::Escape))
                 {
                     self.context_menu_position = None;
@@ -3137,6 +3164,9 @@ impl Application for CosmicViewer {
                     } else {
                         self.sync_text_format_models();
                     }
+                }
+                CanvasMessage::LayerMissed => {
+                    return self.update_live_text(crate::message::LiveTextMessage::Missed);
                 }
                 CanvasMessage::ToolEnd => {
                     if self.viewport.move_mode {
@@ -3975,6 +4005,9 @@ impl Application for CosmicViewer {
                         self.move_start = None;
                     }
                     EditMessage::Undo => {
+                        if self.erase_undo_stroke() {
+                            return Task::none();
+                        }
                         self.viewport.select_target = None;
                         if let Some(op) = self.viewport.undo() {
                             if let Some(rotate) = op.as_any().downcast_ref::<RotateOperation>() {
@@ -4016,6 +4049,8 @@ impl Application for CosmicViewer {
                                         Default::default(),
                                     )));
                                 }
+                            } else if enhance::enhanced(op).is_some() {
+                                self.rebuild_working_image();
                             } else {
                                 self.viewport.rebuild_display();
                             }
@@ -4041,6 +4076,8 @@ impl Application for CosmicViewer {
                                     op.transform_crop(region);
                                 }
 
+                                self.rebuild_working_image();
+                            } else if enhance::enhanced(op).is_some() {
                                 self.rebuild_working_image();
                             } else {
                                 self.viewport.rebuild_display();
@@ -4078,6 +4115,8 @@ impl Application for CosmicViewer {
         } else {
             Task::batch(tasks)
         }
+        })();
+        Task::batch([task, self.sync_live_text()])
     }
 
     fn on_app_exit(&mut self) -> Option<Self::Message> {

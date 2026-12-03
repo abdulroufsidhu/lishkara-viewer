@@ -44,6 +44,9 @@ pub enum UnsavedChoice {
 #[derive(Debug, Clone)]
 pub enum ViewerMessage {
     AppTheme(AppTheme),
+    LiveText(LiveTextMessage),
+    Enhance(EnhanceMessage),
+    Erase(EraseMessage),
     Copy,
     CopyToClipboard,
     CopyFilePath,
@@ -112,6 +115,69 @@ pub enum ViewportMessage {
     ZoomOut,
     FitToView,
     Fullscreen,
+}
+
+/// Enhance (Lishkara): improve the picture on this computer.
+#[derive(Debug, Clone)]
+pub enum EnhanceMessage {
+    /// Open or close the Enhance menu.
+    Popup,
+    Run(EnhanceKind),
+    /// How far request number .0 has got, 0–1.
+    Progress(u64, f32),
+    /// The result for request number .0.
+    Done(u64, Result<image::DynamicImage, String>),
+    /// The subject, cut out (a PNG), for request number .0: to the clipboard.
+    Copied(u64, Result<Vec<u8>, String>),
+    /// Show the picture as it was before the last enhance (while held).
+    Compare(bool),
+}
+
+#[derive(Debug, Clone, Copy)]
+pub enum EnhanceKind {
+    /// Brighten and balance (no model).
+    Auto,
+    /// 2× or 4× bigger and sharper (AI).
+    Upscale(u32),
+    /// Same size, noise and JPEG blocks removed (AI).
+    Clean,
+    /// Blur everything but the main person or thing (AI).
+    Blur,
+    /// Copy the main person or thing without its background (AI).
+    Cutout,
+    /// Fill in the painted area (AI); the mask comes from the brush.
+    Erase,
+}
+
+/// Object eraser (Lishkara): paint over what to remove.
+#[derive(Debug, Clone, Copy)]
+pub enum EraseMessage {
+    /// Start painting (from the Enhance menu).
+    Start,
+    /// Brush size, as a share of the picture's long side.
+    Size(f32),
+    /// Take back the last stroke.
+    UndoStroke,
+    Cancel,
+    /// Erase what is painted.
+    Go,
+}
+
+/// Live Text (Lishkara): select and copy the text in the image.
+#[derive(Debug, Clone)]
+pub enum LiveTextMessage {
+    /// Open the focused Live Text mode.
+    Start,
+    /// Read the image now, if request number .0 is still the latest.
+    Begin(u64),
+    /// The words found, for request number .0.
+    Words(u64, Result<Vec<viewer_tools::live_text::Word>, String>),
+    SelectAll,
+    Copy,
+    /// Leave the focused mode.
+    Done,
+    /// A press away from the text: clear the selection.
+    Missed,
 }
 
 #[derive(Debug, Clone)]

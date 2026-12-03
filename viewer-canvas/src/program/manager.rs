@@ -681,6 +681,54 @@ impl Viewport<'_> {
         false
     }
 
+    /// With no tool active, an overlay can still be shown (Lishkara's Live
+    /// Text). Presses that land on it go to it like a tool's; all others
+    /// pan, zoom and open menus as usual.
+    fn handle_layer_event(
+        &self,
+        event: &Event,
+        bounds: Rectangle,
+        cursor: Cursor,
+        shell: &mut Shell<'_, CanvasMessage>,
+    ) -> bool {
+        let mgr = self.manager;
+        let Some(layer) = mgr.active_preview.as_deref() else {
+            return false;
+        };
+        let Event::Mouse(mouse_event) = event else {
+            return false;
+        };
+        let position = cursor.position_in(bounds);
+        match mouse_event {
+            MouseEvent::ButtonReleased(Button::Left) | MouseEvent::CursorLeft
+                if mgr.tool_dragging =>
+            {
+                shell.publish(CanvasMessage::ToolEnd);
+                shell.capture_event();
+                true
+            }
+            MouseEvent::CursorMoved { .. } if mgr.tool_dragging => {
+                if let Some(pt) = position.and_then(|p| mgr.screen_to_image_clamped(p, bounds)) {
+                    shell.publish(CanvasMessage::ToolDrag(pt));
+                }
+                shell.capture_event();
+                true
+            }
+            MouseEvent::ButtonPressed(Button::Left) => {
+                if let Some(pt) = position.and_then(|p| mgr.screen_to_image(p, bounds))
+                    && layer.hit_test(pt, false)
+                {
+                    shell.publish(CanvasMessage::ToolStart(pt));
+                    shell.capture_event();
+                    return true;
+                }
+                shell.publish(CanvasMessage::LayerMissed);
+                false
+            }
+            _ => false,
+        }
+    }
+
     /// Non-crop tool interaction (clamped image-space coords).
     /// Returns true when the event was captured and base-canvas handling should be skipped.
     fn handle_tool_event(
@@ -868,9 +916,11 @@ impl Widget<CanvasMessage, Theme, Renderer> for Viewport<'_> {
             if self.handle_crop_event(event, bounds, cursor, shell) {
                 return;
             }
-        } else if self.manager.active_tool.is_some()
-            && self.handle_tool_event(event, bounds, cursor, shell)
-        {
+        } else if self.manager.active_tool.is_some() {
+            if self.handle_tool_event(event, bounds, cursor, shell) {
+                return;
+            }
+        } else if self.handle_layer_event(event, bounds, cursor, shell) {
             return;
         }
 
@@ -926,6 +976,16 @@ impl Widget<CanvasMessage, Theme, Renderer> for Viewport<'_> {
 
             // Cursor is in the viewport but not over the image
             return mouse::Interaction::default();
+        }
+
+        // An overlay shown with no tool active (Live Text) sets the cursor
+        // over its own parts.
+        if let Some(layer) = self.manager.active_preview.as_deref()
+            && let Some(position) = cursor.position_in(bounds)
+            && let Some(pt) = self.manager.screen_to_image(position, bounds)
+            && (self.manager.tool_dragging || layer.hit_test(pt, false))
+        {
+            return layer.cursor_at(pt);
         }
 
         // Delegate to base canvas for non-tool cursors

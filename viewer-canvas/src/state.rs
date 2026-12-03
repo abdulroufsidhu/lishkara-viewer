@@ -42,6 +42,9 @@ pub enum CanvasMessage {
     ToolStart(Point),
     ToolDrag(Point),
     ToolEnd,
+    /// A press away from the overlay shown with no tool active (Live Text):
+    /// clear its selection. The press still pans as usual.
+    LayerMissed,
 }
 
 /// Active tool on the canvas
@@ -51,6 +54,10 @@ pub enum ToolKind {
     Rotate,
     Annotate,
     Pan,
+    /// Select and copy the text in the image.
+    LiveText,
+    /// Paint over what the object eraser should remove.
+    Erase,
 }
 
 /// Widget-internal interaction state machine.
