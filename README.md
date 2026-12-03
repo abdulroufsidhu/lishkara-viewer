@@ -1,3 +1,35 @@
+# Lishkara Viewer
+
+COSMIC Viewer with [Lishkara](https://github.com/abdulroufsidhu/Lishkara)'s
+features built in, installed next to COSMIC's own viewer (its own name, app
+ID and settings), so COSMIC updates never break it:
+
+- **Live Text**: the text in every picture is read on its own; drag over it
+  to select, Ctrl+C to copy
+- **Enhance**: Auto fix, Clean up, Upscale 2×/4×, Copy subject, Blur
+  background and Object eraser, all on this computer, with hold to compare
+
+The AI work is done by Lishkara (`lishkaractl`), with small local models;
+nothing leaves the computer. Without Lishkara these buttons are hidden and it
+works as COSMIC Viewer does.
+
+Branch `master` is COSMIC Viewer's release tag plus Lishkara's commits on
+top; each new COSMIC Viewer release is merged in (remote `upstream`,
+https://github.com/pop-os/cosmic-viewer). Install it with Lishkara's
+`scripts/install-viewer.sh`, or by hand:
+
+```sh
+just build-release
+just prefix=~/.local install    # for you only; or: sudo just install
+```
+
+Made by Abdul Rauf Sidhu, based on COSMIC Viewer by Bryan Hyland and
+System76. GPL-3.0-only, as COSMIC Viewer.
+
+The rest of this page is COSMIC Viewer's own description.
+
+---
+
 # cosmic-viewer
 Image viewer for the COSMIC desktop environment.  
 <br/>
