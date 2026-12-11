@@ -115,7 +115,7 @@ fn build_view_menu(has_image: bool) -> Vec<menu::Item<MenuAction, String>> {
     } else {
         |name, keybind, action| menu::Item::ButtonDisabled(name, keybind, action)
     };
-    vec![
+    let mut items = vec![
         make_button(fl!("menu-zoom-in"), None, MenuAction::ZoomIn),
         make_button(fl!("menu-fit-to-view"), None, MenuAction::FitToView),
         make_button(fl!("menu-zoom-out"), None, MenuAction::ZoomOut),
@@ -126,9 +126,16 @@ fn build_view_menu(has_image: bool) -> Vec<menu::Item<MenuAction, String>> {
         make_button(fl!("menu-image-details"), None, MenuAction::ImageDetails),
         menu::Item::Divider,
         menu::Item::Button(fl!("settings"), None, MenuAction::Settings),
+    ];
+    // Lishkara: its AI settings, where Lishkara is installed.
+    if crate::app::ai::has_settings() {
+        items.push(menu::Item::Button(fl!("menu-ai-settings"), None, MenuAction::AiSettings));
+    }
+    items.extend([
         menu::Item::Divider,
         menu::Item::Button(fl!("menu-about"), None, MenuAction::About),
-    ]
+    ]);
+    items
 }
 
 // reason: cosmic's `into_element` requires the default-hasher HashMap, so this

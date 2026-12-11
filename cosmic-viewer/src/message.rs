@@ -46,6 +46,7 @@ pub enum ViewerMessage {
     AppTheme(AppTheme),
     LiveText(LiveTextMessage),
     Enhance(EnhanceMessage),
+    Ai(AiMessage),
     Erase(EraseMessage),
     Copy,
     CopyToClipboard,
@@ -115,6 +116,23 @@ pub enum ViewportMessage {
     ZoomOut,
     FitToView,
     Fullscreen,
+}
+
+/// Lishkara's AI features: turned on or off in Lishkara AI Settings.
+#[derive(Debug, Clone, Copy)]
+pub enum AiFeature {
+    LiveText,
+    Enhance,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub enum AiMessage {
+    /// See whether a feature was turned on or off.
+    Check,
+    /// A feature that's off was pressed: say so.
+    Off(AiFeature),
+    /// Open Lishkara AI Settings.
+    OpenSettings,
 }
 
 /// Enhance (Lishkara): improve the picture on this computer.

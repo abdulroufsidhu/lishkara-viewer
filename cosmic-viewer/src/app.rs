@@ -77,6 +77,7 @@ use viewer_tools::{
 };
 use viewer_widgets::dashed_shape::DashedBorder;
 
+pub(crate) mod ai;
 mod enhance;
 mod eraser;
 mod live_text;
@@ -152,6 +153,7 @@ pub struct CosmicViewer {
     about: About,
     live_text: live_text::LiveTextState,
     enhance: enhance::EnhanceState,
+    ai: ai::AiSwitches,
 }
 
 impl CosmicViewer {
@@ -1394,7 +1396,34 @@ impl CosmicViewer {
             )),
         );
 
-        widget::settings::view_column(vec![appearance.into()]).into()
+        let mut sections = vec![appearance.into()];
+        // Lishkara: what its AI features are set to, and where to change it.
+        if ai::has_settings() {
+            let state = |on: bool| text::body(if on { fl!("ai-on") } else { fl!("ai-off") });
+            sections.push(
+                widget::settings::section()
+                    .title(fl!("ai-section"))
+                    .add(
+                        widget::settings::item::builder(fl!("toolbar-live-text"))
+                            .control(state(self.ai.ocr)),
+                    )
+                    .add(
+                        widget::settings::item::builder(fl!("toolbar-enhance"))
+                            .description(fl!("ai-enhance-detail"))
+                            .control(state(self.ai.enhance)),
+                    )
+                    .add(
+                        widget::settings::item::builder(fl!("ai-settings-row"))
+                            .description(fl!("ai-settings-detail"))
+                            .control(
+                                widget::button::standard(fl!("ai-settings-open"))
+                                    .on_press(ViewerMessage::Ai(crate::message::AiMessage::OpenSettings)),
+                            ),
+                    )
+                    .into(),
+            );
+        }
+        widget::settings::view_column(sections).into()
     }
 }
 
@@ -1522,6 +1551,7 @@ impl Application for CosmicViewer {
             toasts: Toasts::new(ViewerMessage::CloseToast),
             live_text: live_text::LiveTextState::new(),
             enhance: enhance::EnhanceState::new(),
+            ai: ai::AiSwitches::load(),
             about: About::default()
                 .name(fl!("app-name"))
                 .icon(icon::from_name(Self::APP_ID))
@@ -1916,6 +1946,7 @@ impl Application for CosmicViewer {
             }
             ViewerMessage::LiveText(msg) => return self.update_live_text(msg),
             ViewerMessage::Enhance(msg) => return self.update_enhance(msg),
+            ViewerMessage::Ai(msg) => return self.update_ai(msg),
             ViewerMessage::Erase(msg) => return self.update_erase(msg),
             ViewerMessage::CopyToClipboard => {
                 self.context_menu_position = None;
@@ -4147,6 +4178,9 @@ impl Application for CosmicViewer {
                 _ => None,
             }),
             watcher_sub,
+            // Lishkara: AI features turned on or off in Lishkara AI Settings.
+            cosmic::iced::time::every(Duration::from_secs(2))
+                .map(|_| ViewerMessage::Ai(crate::message::AiMessage::Check)),
         ])
     }
 }

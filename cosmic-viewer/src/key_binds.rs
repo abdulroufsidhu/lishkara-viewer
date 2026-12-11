@@ -23,6 +23,7 @@ pub enum MenuAction {
     Save,
     SaveAs,
     Settings,
+    AiSettings,
     ImageDetails,
     Quit,
     Undo,
@@ -76,6 +77,7 @@ impl MenuAction {
             Self::Redo => ViewerMessage::Edit(EditMessage::Redo),
             Self::RevertAll => ViewerMessage::Edit(EditMessage::RevertAll),
             Self::Settings => ViewerMessage::Context(ContextMessage::Settings),
+            Self::AiSettings => ViewerMessage::Ai(crate::message::AiMessage::OpenSettings),
             Self::SetWallpaper => ViewerMessage::SetWallpaper,
             Self::MoveToTrash => ViewerMessage::MoveToTrash,
         }

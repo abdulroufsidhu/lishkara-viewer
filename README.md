@@ -13,6 +13,11 @@ The AI work is done by Lishkara (`lishkaractl`), with small local models;
 nothing leaves the computer. Without Lishkara these buttons are hidden and it
 works as COSMIC Viewer does.
 
+They follow **Lishkara AI Settings**: a feature turned off there keeps its
+button, dimmed, and pressing it says so, with a button to the settings (Auto
+fix needs no AI and always works). Open the settings from View → *Lishkara
+AI settings…*, the Enhance menu or the viewer's own settings.
+
 Branch `master` is COSMIC Viewer's release tag plus Lishkara's commits on
 top; each new COSMIC Viewer release is merged in (remote `upstream`,
 https://github.com/pop-os/cosmic-viewer). Install it with Lishkara's

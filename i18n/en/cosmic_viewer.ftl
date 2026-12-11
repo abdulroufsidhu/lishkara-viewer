@@ -125,6 +125,18 @@ type-here = Type here...
 
 # Live Text (Lishkara): select and copy the text in the image
 toolbar-live-text = Live Text
+ai-off-live-text = Live Text is turned off in Lishkara AI Settings
+ai-off-enhance = This edit uses AI, which is turned off in Lishkara AI Settings
+ai-off-detail = Off: turn on Enhance pictures in AI settings
+ai-settings = AI settings
+menu-ai-settings = Lishkara AI settings…
+ai-section = Lishkara AI
+ai-on = On
+ai-off = Off
+ai-enhance-detail = Clean up, upscale, copy the subject, blur the background, erase objects
+ai-settings-row = AI settings
+ai-settings-detail = Turn AI and its features on or off, and manage the models
+ai-settings-open = Open
 live-text-reading = Reading the text…
 live-text-hint = Drag across the words to select them
 live-text-none = No text found in this image

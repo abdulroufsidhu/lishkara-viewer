@@ -24,7 +24,7 @@ use super::{CosmicViewer, live_text};
 use crate::{
     fl,
     message::EnhanceMessage as Msg,
-    message::{EditMessage, EnhanceKind, EnhanceMessage, ViewerMessage},
+    message::{AiFeature, AiMessage, EditMessage, EnhanceKind, EnhanceMessage, ViewerMessage},
 };
 use cosmic::{
     Action, Task,
@@ -256,6 +256,8 @@ impl CosmicViewer {
     }
 
     /// The Enhance menu: Auto fix, Clean up, Upscale 2× / 4×.
+    // reason: one list of items, built in the order they're shown.
+    #[allow(clippy::too_many_lines)]
     fn enhance_menu(&self) -> cosmic::Element<'_, ViewerMessage> {
         // Upscaling: pictures up to full HD, and not over markup (it
         // would no longer line up with the bigger picture).
@@ -296,23 +298,34 @@ impl CosmicViewer {
         } else {
             fl!("enhance-upscale-large")
         };
-        let list = Column::new()
+        // AI turned off in Lishkara AI Settings: the AI edits say so when
+        // pressed (Auto fix needs no AI).
+        let ai = self.ai.enhance;
+        let off = || Some(ViewerMessage::Ai(AiMessage::Off(AiFeature::Enhance)));
+        let ai_item = |title: String, detail: String, msg: Option<ViewerMessage>| {
+            if ai {
+                item(title, detail, msg)
+            } else {
+                item(title, fl!("ai-off-detail"), off())
+            }
+        };
+        let mut list = Column::new()
             .push(item(
                 fl!("enhance-auto"),
                 fl!("enhance-auto-detail"),
                 Some(run(EnhanceKind::Auto)),
             ))
-            .push(item(
+            .push(ai_item(
                 fl!("enhance-clean"),
                 clean_detail,
                 clean_ok.then(|| run(EnhanceKind::Clean)),
             ))
-            .push(item(
+            .push(ai_item(
                 fl!("enhance-upscale-2"),
                 upscale_detail.clone(),
                 ok.then(|| run(EnhanceKind::Upscale(2))),
             ))
-            .push(item(
+            .push(ai_item(
                 fl!("enhance-upscale-4"),
                 upscale_detail,
                 ok.then(|| run(EnhanceKind::Upscale(4))),
@@ -324,23 +337,37 @@ impl CosmicViewer {
                     .width(Length::Fixed(240.0))
                     .padding([4, 0]),
             )
-            .push(item(
+            .push(ai_item(
                 fl!("enhance-cutout"),
                 fl!("enhance-cutout-detail"),
                 Some(run(EnhanceKind::Cutout)),
             ))
-            .push(item(
+            .push(ai_item(
                 fl!("enhance-blur"),
                 fl!("enhance-blur-detail"),
                 Some(run(EnhanceKind::Blur)),
             ))
-            .push(item(
+            .push(ai_item(
                 fl!("enhance-erase"),
                 fl!("enhance-erase-detail"),
                 Some(ViewerMessage::Erase(crate::message::EraseMessage::Start)),
             ))
             .spacing(2)
             .align_x(Alignment::Start);
+        if super::ai::has_settings() {
+            list = list
+                .push(
+                    container(cosmic::widget::divider::horizontal::light())
+                        .width(Length::Fixed(240.0))
+                        .padding([4, 0]),
+                )
+                .push(
+                    button::custom(text::body(fl!("menu-ai-settings")).width(Length::Fixed(220.0)))
+                        .class(cosmic::theme::Button::MenuItem)
+                        .padding([6, 10])
+                        .on_press(ViewerMessage::Ai(AiMessage::OpenSettings)),
+                );
+        }
         let popup = container(list).padding(6).style(|theme| {
             let cosmic = theme.cosmic();
             let component = &cosmic.background(false).component;

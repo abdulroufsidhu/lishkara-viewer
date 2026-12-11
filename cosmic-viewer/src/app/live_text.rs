@@ -14,7 +14,7 @@
 use super::CosmicViewer;
 use crate::{
     fl,
-    message::{LiveTextMessage, ViewerMessage},
+    message::{AiFeature, AiMessage, LiveTextMessage, ViewerMessage},
 };
 use cosmic::{
     Action, Element, Task,
@@ -154,6 +154,19 @@ impl CosmicViewer {
     /// The Live Text button for the main toolbar (none without Lishkara).
     pub(super) fn live_text_item(&self) -> Option<ToolbarItem<'_, ViewerMessage>> {
         self.live_text.program.as_ref()?;
+        if !self.ai.ocr {
+            // Off: dimmed (no action of its own); pressing it says so.
+            let button = button::icon(icon::from_name("lishkara-live-text-symbolic").handle())
+                .tooltip(fl!("ai-off-live-text"));
+            return Some(
+                ToolbarItem::new(
+                    cosmic::widget::mouse_area(button)
+                        .interaction(cosmic::iced::mouse::Interaction::Pointer)
+                        .on_press(ViewerMessage::Ai(AiMessage::Off(AiFeature::LiveText))),
+                )
+                .priority(ItemPriority::Essential),
+            );
+        }
         Some(
             ToolbarItem::new(
                 button::icon(icon::from_name("lishkara-live-text-symbolic").handle())
@@ -308,6 +321,7 @@ impl CosmicViewer {
     /// and show its words when no other tool is in use.
     pub(super) fn sync_live_text(&mut self) -> Task<Action<ViewerMessage>> {
         if self.live_text.program.is_none()
+            || !self.ai.ocr
             || self.comparing()
             || !matches!(self.viewport.active_tool(), None | Some(ToolKind::LiveText))
         {
@@ -352,6 +366,13 @@ impl CosmicViewer {
             let _ = tokio::task::spawn_blocking(|| std::thread::sleep(SETTLE)).await;
             Action::App(ViewerMessage::LiveText(LiveTextMessage::Begin(request)))
         })
+    }
+
+    /// Forget the words read, so they're read again when needed.
+    pub(super) fn forget_live_text(&mut self) {
+        self.live_text.key = None;
+        self.live_text.words = None;
+        self.live_text.request += 1;
     }
 
     pub(super) fn live_text_tool(&mut self) -> Option<&mut LiveText> {
